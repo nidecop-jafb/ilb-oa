@@ -149,6 +149,8 @@ main { max-width: 800px; margin: 0 auto; padding: 16px; }
 .cartao-btn { margin-top: 10px; padding: 11px 18px; min-height: 44px; background: transparent; border: 1px solid var(--aco); color: var(--aco); font-family: var(--mono); font-size: .85rem; cursor: pointer; }
 .ra-box { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
 .ra-box input { flex: 1 1 200px; padding: 11px 12px; min-height: 44px; background: var(--superficie); border: 1px solid var(--cinza-borda); color: var(--texto); font-family: var(--mono); font-size: .95rem; }
+.ra-box .ra-ok { padding: 11px 16px; min-height: 44px; background: transparent; border: 1px solid var(--aco, #7FB2D6); color: var(--aco, #7FB2D6); font-family: var(--mono, monospace); font-size: .85rem; cursor: pointer; }
+.ra-box input[readonly] + .ra-ok { display: none; }
 /* ICONES-ILB */
 .ilb-cab-marcas { display: flex; gap: 10px; align-items: center; justify-content: flex-start;
   flex-shrink: 0; }
@@ -309,7 +311,7 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-m
 </div>
 
 <div class="escolha" style="display:none;"><button class="escolha-btn" data-v="A">Versão A</button><button class="escolha-btn" data-v="B">Versão B</button><button class="escolha-btn" data-v="C">Versão C</button></div>
-<div class="intro-box" id="aviso-ra"><strong>Digite o seu RA acima</strong> para abrir o Testinho.</div>
+<div class="intro-box" id="aviso-ra"><strong>Digite o seu RA completo e toque em confirmar RA</strong> para abrir o Testinho.</div>
 
 <div id="provas">
 <div class="versao" data-v="A">
@@ -608,7 +610,16 @@ var PESOS = [1, 2, 3, 1, 3];</script>
   var ra = document.getElementById('ra');
   if (estado.ra) { ra.value = estado.ra; }
   ra.addEventListener('input', function () { estado.ra = ra.value; grava(); });
-  ra.addEventListener('input', abreCego);
+  (function () {
+    /* RA so abre o caderno ao confirmar (botao, Enter ou sair do campo): travar no
+       5.o digito cortava o RA no meio (relato do estudante, 2026-12-02). */
+    var ok = document.createElement('button');
+    ok.type = 'button'; ok.className = 'ra-ok'; ok.textContent = 'confirmar RA';
+    ra.parentNode.appendChild(ok);
+    ok.addEventListener('click', abreCego);
+    ra.addEventListener('change', abreCego);
+    ra.addEventListener('keydown', function (e) { if (e.key === 'Enter') { abreCego(); } });
+  })();
   abreCego();
   /* corrigido uma vez, fica corrigido: o cartao volta ao recarregar */
   document.querySelectorAll('.btn-corrigir').forEach(function (btn) {

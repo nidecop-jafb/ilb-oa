@@ -149,6 +149,8 @@ main { max-width: 800px; margin: 0 auto; padding: 16px; }
 .cartao-btn { margin-top: 10px; padding: 11px 18px; min-height: 44px; background: transparent; border: 1px solid var(--aco); color: var(--aco); font-family: var(--mono); font-size: .85rem; cursor: pointer; }
 .ra-box { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
 .ra-box input { flex: 1 1 200px; padding: 11px 12px; min-height: 44px; background: var(--superficie); border: 1px solid var(--cinza-borda); color: var(--texto); font-family: var(--mono); font-size: .95rem; }
+.ra-box .ra-ok { padding: 11px 16px; min-height: 44px; background: transparent; border: 1px solid var(--aco, #7FB2D6); color: var(--aco, #7FB2D6); font-family: var(--mono, monospace); font-size: .85rem; cursor: pointer; }
+.ra-box input[readonly] + .ra-ok { display: none; }
 
 .epi-fa { border-left: 3px solid var(--aco); padding: 10px 16px; margin: 0 0 22px; font-family: var(--serif); }
 .epi-fa .q-epi { font-style: italic; font-size: 1.02rem; }
@@ -215,6 +217,8 @@ input.lac.errada { border-color: var(--erro); }
 
 .ra-box { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 16px; }
 .ra-box input { flex: 1 1 200px; padding: 11px 12px; min-height: 44px; background: var(--superficie); border: 1px solid var(--cinza-borda); color: var(--texto); font-family: var(--mono); font-size: .95rem; }
+.ra-box .ra-ok { padding: 11px 16px; min-height: 44px; background: transparent; border: 1px solid var(--aco, #7FB2D6); color: var(--aco, #7FB2D6); font-family: var(--mono, monospace); font-size: .85rem; cursor: pointer; }
+.ra-box input[readonly] + .ra-ok { display: none; }
 .cartao-falta { font-size: .86rem; color: var(--cinza); margin: 10px 0 0; }
 .ja-feito { font-family: var(--mono); font-size: .72rem; color: var(--cinza); margin-left: 8px; }
 
@@ -392,7 +396,7 @@ html[data-tema="claro"] .prof-uso h3, html[data-tema="claro"] .prof-uso a { colo
   <label for="ra" style="font-size:.9rem;">Seu RA (fica só neste aparelho):</label>
   <input id="ra" type="text" inputmode="numeric" placeholder="0000000" maxlength="12">
 </div>
-<div class="intro-box" id="aviso-ra"><strong>Digite o seu RA acima</strong> para abrir a Folha de Atividades.</div>
+<div class="intro-box" id="aviso-ra"><strong>Digite o seu RA completo e toque em confirmar RA</strong> para abrir a Folha de Atividades.</div>
 <div id="conteudo" style="display:none">
 
 <div class="epi-fa">
@@ -1041,7 +1045,16 @@ html[data-tema="claro"] .prof-uso h3, html[data-tema="claro"] .prof-uso a { colo
       setTimeout(function () { b.textContent = 'copiar o cartão'; }, 1800);
     });
   });
-  ra.addEventListener('input', abreCaderno);
+  (function () {
+    /* RA so abre o caderno ao confirmar (botao, Enter ou sair do campo): travar no
+       5.o digito cortava o RA no meio (relato do estudante, 2026-12-02). */
+    var ok = document.createElement('button');
+    ok.type = 'button'; ok.className = 'ra-ok'; ok.textContent = 'confirmar RA';
+    ra.parentNode.appendChild(ok);
+    ok.addEventListener('click', abreCaderno);
+    ra.addEventListener('change', abreCaderno);
+    ra.addEventListener('keydown', function (e) { if (e.key === 'Enter') { abreCaderno(); } });
+  })();
   if (estado.caderno) { abreCaderno(); }
   cartao();
 })();
