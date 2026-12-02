@@ -38,7 +38,11 @@
     '<div class="cl-linha"><button type="button" id="clEnv" disabled>Enviar respostas</button>' +
     '<button type="button" id="clJson" class="sec" hidden>Exportar comprovante (.json)</button></div>' +
     '<p class="cl-msg" id="clMsg" aria-live="polite"></p>';
-  var antes = document.querySelector('body > .ilb-rodape, body > footer');
+  /* painel antes do fecho do OA: o rodape mora dentro do <main>, depois do .encerramento (PP/FA/TN/RM/RC)
+     ou da barra .rc-nav (RM/RC da T0E); sem rodape, vai ao fim do body */
+  var antes = document.querySelector('.ilb-rodape, body > footer');
+  while (antes && antes.previousElementSibling &&
+         antes.previousElementSibling.matches('.encerramento, nav.rc-nav, [class*="-nav"]')) antes = antes.previousElementSibling;
   if (antes) antes.parentNode.insertBefore(box, antes); else document.body.appendChild(box);
 
   var inRA = box.querySelector('#clRA'), bConf = box.querySelector('#clConf'), bEnv = box.querySelector('#clEnv');
