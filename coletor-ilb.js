@@ -27,6 +27,7 @@
 
   var box = document.createElement('section');
   box.className = 'coletor-ilb';
+  box.id = 'enviar';   // ancora do Fique ligado (Envio do Relatorio Completo)
   box.innerHTML =
     '<h2>Enviar ao professor</h2>' +
     '<p>Digite a sua matrícula (RA), confira o nome e envie. Cada objeto aceita <strong>um envio</strong>: ' +
