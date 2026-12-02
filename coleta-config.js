@@ -1,6 +1,5 @@
-/* coleta-config.js — ILB
-   URL vazia = MODO OFFLINE: as paginas funcionam e exportam JSON localmente, sem enviar nada.
-   Quando a planilha ILB-Respostas-2026 e o Apps Script existirem (alvo PRE-minhas-entregas),
-   preencher COLETA_URL com a URL /exec e republicar. O contrato e o mesmo da FC1 e da FE1. */
-/* contrato canonico do ecossistema: o campo e `url` (igual em FC1 e FE1) */
-window.COLETA = { url: "" };
+/* coleta-config.js — ILB. Gerado por _scripts/coletor_ilb.py (nao editar a mao).
+   Apps Script proprio da ILB (planilha ILB-Respostas-2026); fonte: _scripts/_coleta/Code.gs.
+   URL vazia = modo offline (os OAs exportam o comprovante .json).
+   NUNCA coloque a chave do professor aqui: este arquivo e publico. */
+window.COLETA = { url: 'https://script.google.com/macros/s/AKfycbx02g6cNq1pBN3O23Me3IdlqxsnVSYJWs68TG4MREcz_VCxhNXO-bX5DwDR1bX9HBiuZA/exec' };

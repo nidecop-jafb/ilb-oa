@@ -7,7 +7,7 @@
  *
  * Gerado por _scripts/gerar_instalar_ilb.py — nao editar a mao.
  */
-var CACHE = 'ilb-oa-v5';  // v5: caixa 1 nova, Minhas entregas e Fique ligado (2026-12-02); v4: pagina estilo/ (2026-10-15); v3: Musica apos Metodo + 3 paginas de Documentos (2026-10-15); v2: corrige fetch que caia no cache do navegador (ver 'fetch' abaixo)
+var CACHE = 'ilb-oa-v6';  // v6: coleta ligada, coletor nos OAs, Ficha de Retorno, Site no celular e Correcao (2026-12-02); v5: caixa 1 nova, Minhas entregas e Fique ligado (2026-12-02); v4: pagina estilo/ (2026-10-15); v3: Musica apos Metodo + 3 paginas de Documentos (2026-10-15); v2: corrige fetch que caia no cache do navegador (ver 'fetch' abaixo)
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
