@@ -157,7 +157,65 @@
 
 
   .footer-marcas svg { width: 30px; height: 30px; display: block; } .footer-marcas a { display: flex; } .ilb-agr-marca { display: flex; justify-content: center; margin: 0 auto 8px; } .ilb-agr-marca a { display: flex; } .ilb-agr-marca svg { width: 30px; height: 30px; display: block; }
+/* ENTREGAS:CSS-INICIO */
+.entregas { border: 1px solid var(--cinza-borda, #333); border-radius: 6px; padding: 16px 18px;
+  margin: 22px 0 26px; background: rgba(255,255,255,.02); }
+.entregas h2 { font-family: 'Courier New', monospace; font-size: .82rem; text-transform: uppercase;
+  letter-spacing: 2px; color: #3E8E5A; margin: 0 0 10px; }
+.entregas .ent-intro { font-size: .92rem; color: #b8b8b8; margin: 0 0 12px; line-height: 1.6; }
+.entregas .ent-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.entregas input { background: #0f0f0f; border: 1px solid #444; color: #e8e8e8; padding: 8px 10px;
+  font-family: 'Courier New', monospace; font-size: .95rem; border-radius: 4px; width: 130px; }
+.entregas button { background: #3E8E5A; border: none; color: #111; font-weight: 700; padding: 9px 16px;
+  border-radius: 4px; cursor: pointer; font-size: .9rem; }
+.entregas button:hover { filter: brightness(1.12); }
+.entregas .ent-msg { font-size: .88rem; margin-top: 10px; color: #c9a227; }
+.entregas .ent-painel { margin-top: 14px; display: none; }
+.entregas .ent-painel.on { display: block; }
+.entregas .ent-nome { font-weight: 700; color: #e8e8e8; margin-bottom: 10px; font-size: .98rem; }
+.entregas .ent-cards { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.entregas .ent-card { flex: 1 1 150px; border: 1px solid #3a3a3a; border-radius: 5px; padding: 10px 12px; }
+.entregas .ent-card .rot { font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; color: #8a8a8a; }
+.entregas .ent-card .val { font-size: 1.25rem; font-weight: 700; color: #3E8E5A; margin-top: 3px; }
+.entregas .ent-card .obs { font-size: .78rem; color: #8a8a8a; margin-top: 2px; }
+.entregas .ent-card.alerta .val { color: #E05B4B; }
+.entregas table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.entregas th { text-align: left; color: #8a8a8a; font-weight: 400; font-size: .78rem;
+  text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #3a3a3a; padding: 5px 4px; }
+.entregas td { padding: 5px 4px; border-bottom: 1px solid #262626; color: #d0d0d0; }
+.entregas .vazio { color: #8a8a8a; font-size: .9rem; font-style: italic; }
+@media (max-width: 600px) { .entregas .ent-card { flex: 1 1 100%; } }
+/* ENTREGAS:CSS-FIM */
+
+/* ENTRADA:CSS-INICIO */
+.sub, .entrada-caixa { display: flex; align-items: stretch; gap: 0; border: 1px solid #444; padding: 0; }
+.sub { margin-bottom: 22px; }
+.sub .marcas, .entrada-col { flex: 0 0 112px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; margin: 0; padding: 14px 8px; background: #1d1d1d; border-right: 1px solid #444; }
+.sub > section, .entrada-corpo { flex: 1 1 auto; min-width: 0; padding: 14px 20px; }
+.sub .sucesso { margin-top: 22px; }
+.sub .termo-chave { color: #3E8E5A; font-weight: 700; }
+html[data-tema="claro"] .sub .termo-chave { color: #2C6B43; }
+.entrada-entregas { margin: 0 0 44px; }
+.entrada-corpo { background: #161616; }
+.entrada-corpo .entregas { border: 0; border-radius: 0; padding: 0; margin: 0; background: none; }
+.entrada-corpo .entregas h2 { font-family: 'Courier New', monospace; font-size: 1.45rem; text-transform: none;
+  letter-spacing: 0; color: #3E8E5A; margin: 0 0 8px; border: 0; padding: 0; }
+.entrada-corpo .entregas .ent-intro { color: #c4c4c4; }
+.entrada-corpo .entregas .ent-intro strong { color: #e8e8e8; font-weight: 700; }
+.entrada-entregas:has(#minhasEntregas[hidden]):has(#blocoAcessos[style*="none"]) { display: none; }
+/* coleta desligada (decisao 3): a secao fica oculta e a caixa mostra so o olho, sem corpo vazio */
+.entrada-corpo:has(#minhasEntregas[hidden]) { display: none; }
+.entrada-entregas:has(#minhasEntregas[hidden]) .entrada-col { flex: 1 1 auto; border: 0; }
+@media (max-width: 560px) {
+  .sub, .entrada-caixa { flex-direction: column; align-items: stretch; }
+  .sub .marcas, .entrada-col { flex: 0 0 auto; flex-direction: row; border-right: 0; border-bottom: 1px solid #444; }
+  .sub > section, .entrada-corpo { padding: 14px 16px; }
+}
+/* ENTRADA:CSS-FIM */
+
 </style>
+  <script src="coleta-config.js"></script>
 <!-- TOPO-ILB-CABECA:INICIO -->
 <script data-ilb-tema="fixo">(function () {
   var h = document.documentElement, t, l;
@@ -391,6 +449,7 @@ body h3:not(:is(footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .il
 <body data-pagina="inicio">
 <!-- TOPO-ILB:INICIO -->
 <style data-ilb-tema="fixo">
+#ilbAvaMenu { right: auto; left: 0; }
 html[data-letra="g"] { font-size: 125%; }
 html[data-letra="gg"] { font-size: 137.5%; }
 .ilb-topo { position: fixed; top: 8px; right: 8px; z-index: 999; display: flex; gap: 6px; font-family: 'Courier New', Courier, monospace; }
@@ -463,7 +522,7 @@ html[data-tema="claro"] .ilb-estilo a.est-btn-2 { background: #fff; color: #1F5F
 #ilbCronoMenu { right: auto; left: 0; }
 @media print { .ilb-topo, .ilb-estilo { display: none !important; } }
 </style>
-<div class="ilb-topo"><a class="tb" href="index.html" aria-label="Início" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><div class="ilb-caixa"><button class="tb" id="ilbCronoBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ilbCronoMenu" aria-label="Cronometrar" title="Cronometrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5v3"/></svg></button><nav class="ilb-menu" id="ilbCronoMenu" hidden><span class="tit">Cronometrar uma sessão</span><a href="sessao/pre/">Sessão do Pré-Laboratório<small>até 30 min</small></a><a href="sessao/lab/">Sessão do Laboratório<small>até 100 min</small></a><a href="sessao/pos/">Sessão do Pós-Laboratório<small>até 30 min</small></a></nav></div><button class="tb" id="ilbLetraMenos" type="button" aria-label="Diminuir a letra" title="Diminuir a letra">A&minus;</button><button class="tb" id="ilbLetraMais" type="button" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button><button class="tb" id="ilbTemaBtn" type="button" aria-label="Mudar o tema"><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><a class="tb" href="instalar/" aria-label="Instalar" title="Instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7"/><path d="M9 11l3 3 3-3"/><path d="M10 18h4"/></svg></a><button class="tb" id="ilbEstiloBtn" type="button" aria-controls="ilbEstilo" aria-expanded="false" aria-label="Estilo de aprendizagem" title="Estilo de aprendizagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button><div class="ilb-caixa"><button class="tb" id="ilbAvaBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ilbAvaMenu" aria-label="Avaliação das Etapas" title="Avaliação das Etapas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></button><nav class="ilb-menu" id="ilbAvaMenu" hidden><span class="tit">Avaliação das Etapas</span><span class="off" aria-disabled="true">Avaliação da Etapa 1 · Metrologia<small>em breve</small></span><span class="off" aria-disabled="true">Avaliação da Etapa 2 · Forças, Torques, Resultante e Equilíbrio de Corpos em Repouso<small>em breve</small></span><span class="off" aria-disabled="true">Avaliação da Etapa 3 · Forças, Aceleração, Trabalho, Energia e Potência de Corpos em Movimento<small>em breve</small></span><a href="sugestoes/">Enviar uma sugestão</a><a href="agradecimentos/">Agradecimentos</a></nav></div></div>
+<div class="ilb-topo"><a class="tb" href="index.html" aria-label="Início" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><div class="ilb-caixa"><button class="tb" id="ilbAvaBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ilbAvaMenu" aria-label="Fique ligado" title="Fique ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></button><nav class="ilb-menu" id="ilbAvaMenu" hidden><span class="tit">Fique ligado</span><a href="presenca/">Lista de Presença<small>durante a aula · no Wi-Fi do IFMG</small></a><a href="sugestoes/">Dúvidas e Sugestões<small>texto ou áudio · para a equipe</small></a></nav></div><div class="ilb-caixa"><button class="tb" id="ilbCronoBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ilbCronoMenu" aria-label="Cronometrar" title="Cronometrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5v3"/></svg></button><nav class="ilb-menu" id="ilbCronoMenu" hidden><span class="tit">Cronometrar uma sessão</span><a href="sessao/pre/">Sessão do Pré-Laboratório<small>até 30 min</small></a><a href="sessao/lab/">Sessão do Laboratório<small>até 100 min</small></a><a href="sessao/pos/">Sessão do Pós-Laboratório<small>até 30 min</small></a></nav></div><button class="tb" id="ilbLetraMenos" type="button" aria-label="Diminuir a letra" title="Diminuir a letra">A&minus;</button><button class="tb" id="ilbLetraMais" type="button" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button><button class="tb" id="ilbTemaBtn" type="button" aria-label="Mudar o tema"><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><a class="tb" href="instalar/" aria-label="Instalar" title="Instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7"/><path d="M9 11l3 3 3-3"/><path d="M10 18h4"/></svg></a><button class="tb" id="ilbEstiloBtn" type="button" aria-controls="ilbEstilo" aria-expanded="false" aria-label="Estilo de aprendizagem" title="Estilo de aprendizagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button></div>
 <aside class="ilb-estilo" id="ilbEstilo" hidden aria-label="Estilo de aprendizagem"><h3>Estilo de aprendizagem</h3><button class="fechar" id="ilbEstiloFechar" type="button" aria-label="Fechar">&times;</button>
   <p class="est-lead">Conhecer o seu estilo de aprendizagem é descobrir como você prefere receber, processar e organizar o
   que aprende — na bancada e fora dela. O Índice de Estilos de Aprendizagem de Felder e Soloman olha para quatro
@@ -528,6 +587,7 @@ html[data-tema="claro"] .ilb-estilo a.est-btn-2 { background: #fff; color: #1F5F
   <p>Funciona no celular e no computador. Para instalar, toque no ícone <strong>Instalar</strong>, no topo.</p>
   <a class="aba-btn" href="projeto/">Projeto</a>
   <a class="aba-btn" href="ineditismo/">Ineditismo</a>
+  <a class="aba-btn" href="agradecimentos/">Agradecimentos</a>
   <a class="aba-btn sug" href="sugestoes/">Enviar uma sugestão</a>
 </aside>
 
@@ -795,6 +855,17 @@ html[data-tema="claro"] .ilb-estilo a.est-btn-2 { background: #fff; color: #1F5F
           <line x1="90" y1="110" x2="90" y2="104"/>
         </g>
       </svg>
+    </figure>
+    <section>
+      <h2 class="intro-t">Trilhas de Aprendizagem</h2>
+      <p>Trilhas de Aprendizagem são <strong class="termo-chave">percursos de estudo</strong> construídos para tornar o seu aprendizado em Física a melhor experiência possível, no <strong class="termo-chave">desenvolvimento equilibrado</strong> do seu <strong class="termo-chave">pensamento quantitativo</strong> e do seu <strong class="termo-chave">pensamento qualitativo</strong>. Em cada trilha, os <strong class="termo-chave">objetos de aprendizagem</strong> estão distribuídos no <strong class="termo-chave">Pré-Laboratório</strong>, no <strong class="termo-chave">Laboratório</strong> e no <strong class="termo-chave">Pós-Laboratório</strong> para apoiar a sua caminhada pelo mundo da Física.</p>
+      <p class="sucesso">Sucesso no seu estudo.</p>
+    </section>
+  </div>
+
+  <!-- ENTRADA2:INICIO -->
+<div class="entrada-caixa entrada-entregas">
+  <div class="entrada-col"><!-- ENTRADA2:COL -->
       <!-- ACESSOS:INICIO -->
       <style>
         .ilb-acessos { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 2px; }
@@ -808,17 +879,32 @@ html[data-tema="claro"] .ilb-estilo a.est-btn-2 { background: #fff; color: #1F5F
         <span class="ilb-acessos-txt"><span class="ilb-acessos-num" id="acessosNum"></span><span class="ilb-acessos-rot" id="acessosRot">acessos</span></span>
       </div>
       <!-- ACESSOS:FIM -->
-    </figure>
-    <section>
-      <h2 class="intro-t">Trilhas de Aprendizagem</h2>
-      <p>Trilhas de Aprendizagem são percursos de estudo construídos para orientar, apoiar e avaliar a sua caminhada pelo mundo da Física.</p>
-      <p>Nas <strong>abas da lateral esquerda</strong> estão, nesta ordem: o site (endereço, QR code, projeto e ineditismo), o método de estudo, a música para estudar, as três etapas com as suas trilhas, os documentos do curso e da disciplina — com as referências usadas na construção do site — e os créditos.</p>
-      <p>Escolha uma trilha e explore os objetos de aprendizagem <strong>na ordem numerada</strong>, sem pular nenhum — a ordem segue como o cérebro aprende. Se pulou, volte.</p>
-      <p class="sucesso">Sucesso no seu estudo.</p>
-    </section>
   </div>
+  <div class="entrada-corpo">
+<!-- ENTREGAS:INICIO -->
+<section class="entregas" id="minhasEntregas" hidden>
+  <h2>Minhas entregas</h2>
+  <p class="ent-intro">Digite a sua matr&iacute;cula para ver <strong>o que falta entregar</strong>,
+  os <strong>pontos j&aacute; lan&ccedil;ados</strong> e a sua <strong>frequ&ecirc;ncia</strong>.
+  Sem senha &mdash; a mesma identifica&ccedil;&atilde;o que voc&ecirc; usa nos objetos de aprendizagem.</p>
+  <div class="ent-form">
+    <input id="entRA" type="text" inputmode="numeric" maxlength="7" placeholder="0000000"
+           aria-label="Matr&iacute;cula (7 d&iacute;gitos)">
+    <button type="button" id="entBtn">Ver minhas entregas</button>
+  </div>
+  <div class="ent-msg" id="entMsg" role="status"></div>
+  <div class="ent-painel" id="entPainel">
+    <div class="ent-nome" id="entNome"></div>
+    <div class="ent-cards" id="entCards"></div>
+    <div id="entTabela"></div>
+  </div>
+</section>
+<!-- ENTREGAS:FIM -->
+  </div>
+</div>
+<!-- ENTRADA2:FIM -->
 
-  <!-- TRILHAS:INICIO -->
+<!-- TRILHAS:INICIO -->
   <style>
   .etapa-t { font-family: 'Courier New', monospace; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; color: #7FB2D6; border-bottom: 2px solid #3E8E5A; padding-bottom: 8px; margin: 34px 0 14px; scroll-margin-top: 64px; }
   .trilha-prep { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; border: 1px dashed #444; padding: 12px 14px; margin-bottom: 12px; color: #9a9a9a; scroll-margin-top: 64px; }
@@ -1328,6 +1414,92 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 </script>
 <!-- SW:FIM -->
+<!-- ENTREGAS-JS:INICIO -->
+<script>
+/* Minhas Entregas — le do endpoint ?entregas=1&ra= do Apps Script da disciplina.
+   Sem endpoint configurado, a secao nem aparece: o site segue igual ao que era. */
+(function () {
+  var sec = document.getElementById('minhasEntregas');
+  if (!sec) return;
+  /* O contrato do coleta-config.js e `window.COLETA.url` (FC1 e FE1). Aceitamos tambem
+     COLETA_URL porque o arquivo semente da ILB nasceu com esse nome — os dois valem. */
+  var C = window.COLETA || {};
+  var URL_BASE = C.url || C.COLETA_URL || '';
+  if (!URL_BASE) return;            // modo offline: secao fica oculta
+  sec.hidden = false;
+
+  var inp = document.getElementById('entRA');
+  var btn = document.getElementById('entBtn');
+  var msg = document.getElementById('entMsg');
+  var pan = document.getElementById('entPainel');
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function card(rot, val, obs, alerta) {
+    return '<div class="ent-card' + (alerta ? ' alerta' : '') + '"><div class="rot">' + esc(rot) +
+           '</div><div class="val">' + esc(val) + '</div>' +
+           (obs ? '<div class="obs">' + esc(obs) + '</div>' : '') + '</div>';
+  }
+
+  function render(d) {
+    document.getElementById('entNome').textContent = d.nome + ' · ' + d.turma;
+
+    var f = d.frequencia || {};
+    var abaixo = (f.percentual != null && f.minimo != null && f.percentual < f.minimo);
+    var cards = card('Objetos entregues', d.entregas.length, d.reenvios ? d.reenvios + ' reenvio(s)' : '');
+    if (d.pontos && d.pontos.possiveis) {
+      cards += card('Pontos', d.pontos.obtidos + ' / ' + d.pontos.possiveis,
+                    'do que já foi lançado');
+    }
+    if (f.percentual != null) {
+      cards += card('Frequência', f.percentual + '%',
+                    f.presentes + ' de ' + f.aulas + ' aulas · mínimo ' + f.minimo + '%', abaixo);
+    }
+    document.getElementById('entCards').innerHTML = cards;
+
+    var alvo = document.getElementById('entTabela');
+    if (!d.entregas.length) {
+      alvo.innerHTML = '<p class="vazio">Nenhum envio registrado ainda. ' +
+                       'Assim que voce enviar o primeiro objeto, ele aparece aqui.</p>';
+    } else {
+      var linhas = d.entregas.map(function (e) {
+        var nota = e.total ? (e.pontos + ' / ' + e.total) : '—';
+        return '<tr><td>' + esc(e.trilha) + '</td><td>' + esc(e.oa) + '</td><td>' +
+               esc(e.quando) + '</td><td>' + esc(nota) + '</td></tr>';
+      }).join('');
+      alvo.innerHTML = '<table><thead><tr><th>Trilha</th><th>Objeto</th><th>Enviado em</th>' +
+                       '<th>Pontos</th></tr></thead><tbody>' + linhas + '</tbody></table>';
+    }
+    pan.classList.add('on');
+  }
+
+  function consultar() {
+    var ra = (inp.value || '').replace(/\D/g, '');
+    pan.classList.remove('on');
+    if (ra.length !== 7) { msg.textContent = 'A matricula tem 7 digitos.'; return; }
+    msg.textContent = 'Consultando...';
+    btn.disabled = true;
+    fetch(URL_BASE + '?entregas=1&ra=' + encodeURIComponent(ra))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        btn.disabled = false;
+        if (!d.ok) { msg.textContent = d.erro || 'Nao foi possivel consultar.'; return; }
+        msg.textContent = '';
+        render(d);
+      })
+      .catch(function () {
+        btn.disabled = false;
+        msg.textContent = 'Sem conexao com o servidor. Tente de novo em instantes.';
+      });
+  }
+
+  btn.addEventListener('click', consultar);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') consultar(); });
+})();
+</script>
+<!-- ENTREGAS-JS:FIM -->
+
 <!-- ABAS-INDICE-ILB (abas_oa_ilb.py) -->
 <style>
 .aba-painel .ref-i-ilb { font-size: .84rem; color: #a8a8a8; margin: 0 0 9px;
