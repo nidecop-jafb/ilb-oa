@@ -216,6 +216,128 @@ html[data-tema="claro"] .sub .termo-chave { color: #2C6B43; }
 
 </style>
   <script src="coleta-config.js"></script>
+<!-- VISUAL:INICIO --><style id="visual-ilb">
+@media screen {
+:root { --ilb-sans: 'Segoe UI', Arial, sans-serif; --ilb-mono: 'Courier New', Courier, monospace; }
+/* modo escuro: o cinza de apoio dos OAs (oklch .50-.55) fica abaixo de 4,5:1 no fundo escuro */
+:root:not([data-tema="claro"]) { --cinza: oklch(0.72 0.02 260); }
+/* folhas com fundo de papel (FA/RB da T0E): texto escuro so onde o fundo e claro */
+body .enun .tarefa-i, body .fechamento.com-fundo .frase { color: inherit !important; }
+body .rubrica-site { color: #1A1A1A !important; }
+/* laranja-EPI herdado da FE1 sobre fundo claro (2,4-3,0:1) e branco sobre o verde (3,3:1) */
+body th.destaque, body .secao-titulo h2 { color: #9A4A18 !important; }
+body .box-artista-titulo { background-color: #2F6E45 !important; }
+@media (max-width: 560px) {
+  body :is(.enun, .com-fundo, .resp, .resp-regua, .campo-resultado) { flex-shrink: 1 !important; min-width: 0 !important;
+    max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+  body table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
+  body :is(th, td) { overflow-wrap: anywhere; min-width: 0 !important; white-space: normal; }
+  body .q5 { flex-wrap: wrap; }
+  body .q5 img { width: 100% !important; max-width: 72mm; }
+  body .q5 .resp { flex: 1 1 100%; }
+  body .campo-resultado { flex-wrap: wrap; }
+  body .campo-resultado .rot { flex: 1 1 100% !important; width: auto; min-width: 0; }
+}
+:root:not([data-tema="claro"]) { --erro: oklch(0.70 0.2 25); }
+:root:not([data-tema="claro"]) body .folha figcaption { color: var(--cinza); }
+html[data-tema="claro"] body :is(main, article, section, .conteudo) :is(a, summary):not(:is(.ilb-topo, .ilb-menu, [class*="aba"], [class*="card"], [class*="cartao"], button) *) { color: #1F5F8B; }
+body, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *)) { font-family: var(--ilb-sans) !important; }
+body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *))::before, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *))::after { font-family: var(--ilb-sans) !important; }
+body :is(code, pre, kbd, samp, input[type="number"], .ilb-num, .ilb-aba-selo, .ilb-rodape-selo, .badge, .oa-sigla, .selo, .ilb-selo-ap, .capa-selo, .contador, .contador *, .ip-mono) { font-family: var(--ilb-mono) !important; }
+
+body :is(p, li, dd, blockquote):not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *):not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label)) {
+  font-size: 1.0625rem; line-height: 1.6; }
+body p:not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { max-width: 72ch; }
+body .ilb-corrido { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+svg[width$="mm"] { max-width: 100%; height: auto; }
+body :is(h1, h2, h3):not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { letter-spacing: normal; line-height: 1.25; }
+body h2:not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { font-weight: 700; }
+
+body :is(h1, h2):not(:is(footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label, [class*="capa"]) *) { text-transform: none; }
+body h1:not(:is(footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { font-size: 1.75rem; font-weight: 700; }
+body h2:not(:is(footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { font-size: 1.35rem; }
+body h3:not(:is(footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { font-size: 1.15rem; font-weight: 700; }
+/* cabecalho de tabela em verde #3E8E5A sobre fundo escuro fica em 3,9-4,4:1: verde mais claro */
+:root:not([data-tema="claro"]) body th { color: #6FBF8A; }
+}
+</style><script>
+(function () {
+  var RE = /^[\s(±+\-−–]*\d[\d\s.,]*(\s*[±]\s*[\d.,]+)?\s*[)]?\s*([a-zA-Zµμ°%²³·\/]{1,8}\)?)?\s*$/;
+  var NAO = 'header, footer, nav, aside, figcaption, small, svg, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="legenda"], [class*="header"], [class*="piazzi"], [class*="selo"], .badge, button, label';
+  function marcar() {
+    var cs = document.querySelectorAll('td, th'), i, e, n, t;
+    for (i = 0; i < cs.length; i++) {
+      t = cs[i].textContent;
+      if (t && t.length < 40 && RE.test(t)) cs[i].classList.add('ilb-num');
+    }
+    if (!true) return;
+    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var todos = document.body.querySelectorAll('div, span, p, li, dd, blockquote');
+    for (i = 0; i < todos.length; i++) {
+      e = todos[i];
+      if (e.closest(NAO)) continue;
+      t = 0;
+      for (n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.textContent.trim().length;
+      if (t < 60) continue;
+      if (parseFloat(getComputedStyle(e).fontSize) / raiz < 1.06) e.classList.add('ilb-corrido');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcar);
+  else marcar();
+})();
+</script><style id="pagina-principal-ilb" data-ilb-tema="fixo">
+@media screen {
+/* PAGINA PRINCIPAL: escala, fonte e tema claro comuns a FC1/FE1/ILB/LME (pagina_principal_padrao.py) */
+html body .wrap > h1 { font-size: 1.5rem !important; font-weight: 700; line-height: 1.25; }
+html body :is(h2.intro-t, h2.etapa-t, section.entregas > h2, .wrap > h2) { font-size: 1.25rem !important; font-weight: 700; line-height: 1.3; }
+html body .etapa-trab > h3 { font-size: 1.1rem !important; }
+html body :is(section > p, p.etapa-sub, p.ent-intro, .etapa-trab > p, .etapa-trab li, p.semana, .ilb-corrido) { font-size: 1rem !important; line-height: 1.6; }
+html body details.trilha > summary { font-size: 1.05rem !important; font-weight: 700; line-height: 1.35; }
+html body .trilha-prep > span:not(.tag) { font-size: 1.05rem !important; }
+html body .trilha-corpo .parada { font-size: 1rem !important; }
+html body .trilha-corpo .parada > span { font-size: .85rem !important; }
+html body .cartao-nome { font-size: 1rem !important; }
+html body .cartao .oa .num { font-size: 1rem !important; }
+html body .cartao-desc { font-size: .85rem !important; }
+html body .cartao-botoes a { font-size: .85rem !important; }
+html body .cartao-ic { font-size: .75rem !important; }
+html body li > a.oa { font-size: 1rem !important; }
+html body a.oa > span.tag { font-size: .85rem !important; }
+html body :is(.cartao .selo, summary .selo-nota) { font-size: .72rem !important; }
+html body .trilha-prep .tag { font-size: .8rem !important; }
+html body .wrap > .footer { font-size: .8rem !important; }
+html body :is(.cod-trilha, .cartao .selo, summary .selo-nota, .trilha-prep .tag) { font-family: var(--ilb-mono) !important; }
+html body .cod-trilha { font-weight: 700; letter-spacing: 0; }
+@media (max-width: 560px) { html body .cartao .selo { white-space: normal; overflow-wrap: anywhere; } }
+html[data-tema="claro"] body details.trilha > summary { color: #2B633F; }
+html[data-tema="claro"] body li.cartao { --cc: color-mix(in oklab, var(--c) 50%, black); border-left-color: var(--cc) !important; }
+html[data-tema="claro"] body li.cartao .cartao-ic { background: var(--cc) !important; color: #fff !important; }
+html[data-tema="claro"] body li.cartao .oa .num { color: var(--cc) !important; }
+html[data-tema="claro"] body li.cartao .cartao-botoes a:not(.nb-prof) { border-color: var(--cc) !important; }
+html[data-tema="claro"] body li.cartao .cartao-botoes a:not(.nb-prof):hover { background: var(--cc) !important; color: #fff !important; }
+
+html:not([data-tema="claro"]) body .ilb-acessos-num { color: #6FBF8A !important; }
+html:not([data-tema="claro"]) body .cartao .selo-nota { background: #2F6E45 !important; }
+}
+</style><script>(function () {
+  function marcar() {
+    document.querySelectorAll('details.trilha > summary, .trilha-prep > span:first-child').forEach(function (el) {
+      if (el.querySelector('.cod-trilha')) { return; }
+      var n = el.firstChild;
+      while (n && n.nodeType !== 3) { n = n.nextSibling; }
+      if (!n) { return; }
+      var m = n.nodeValue.match(/^(\s*)((?:FE-)?T[0-9][0-9A-Z])(?=\s)/);
+      if (!m) { return; }
+      var resto = n.splitText(m[1].length);
+      resto.splitText(m[2].length);
+      var s = document.createElement('span');
+      s.className = 'cod-trilha';
+      resto.parentNode.replaceChild(s, resto);
+      s.appendChild(resto);
+    });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', marcar); } else { marcar(); }
+})();</script><!-- VISUAL:FIM -->
 <!-- TOPO-ILB-CABECA:INICIO -->
 <script data-ilb-tema="fixo">(function () {
   var h = document.documentElement, t, l;
@@ -375,128 +497,6 @@ html[data-tema="claro"] .sub .termo-chave { color: #2C6B43; }
   document.addEventListener('DOMContentLoaded', function () { varrer(); document.body.appendChild(el); });
 })();</script>
 <!-- TOPO-ILB-CABECA:FIM -->
-<!-- VISUAL:INICIO --><style id="visual-ilb">
-@media screen {
-:root { --ilb-sans: 'Segoe UI', Arial, sans-serif; --ilb-mono: 'Courier New', Courier, monospace; }
-/* modo escuro: o cinza de apoio dos OAs (oklch .50-.55) fica abaixo de 4,5:1 no fundo escuro */
-:root:not([data-tema="claro"]) { --cinza: oklch(0.72 0.02 260); }
-/* folhas com fundo de papel (FA/RB da T0E): texto escuro so onde o fundo e claro */
-body .enun .tarefa-i, body .fechamento.com-fundo .frase { color: inherit !important; }
-body .rubrica-site { color: #1A1A1A !important; }
-/* laranja-EPI herdado da FE1 sobre fundo claro (2,4-3,0:1) e branco sobre o verde (3,3:1) */
-body th.destaque, body .secao-titulo h2 { color: #9A4A18 !important; }
-body .box-artista-titulo { background-color: #2F6E45 !important; }
-@media (max-width: 560px) {
-  body :is(.enun, .com-fundo, .resp, .resp-regua, .campo-resultado) { flex-shrink: 1 !important; min-width: 0 !important;
-    max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
-  body table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
-  body :is(th, td) { overflow-wrap: anywhere; min-width: 0 !important; white-space: normal; }
-  body .q5 { flex-wrap: wrap; }
-  body .q5 img { width: 100% !important; max-width: 72mm; }
-  body .q5 .resp { flex: 1 1 100%; }
-  body .campo-resultado { flex-wrap: wrap; }
-  body .campo-resultado .rot { flex: 1 1 100% !important; width: auto; min-width: 0; }
-}
-:root:not([data-tema="claro"]) { --erro: oklch(0.70 0.2 25); }
-:root:not([data-tema="claro"]) body .folha figcaption { color: var(--cinza); }
-html[data-tema="claro"] body :is(main, article, section, .conteudo) :is(a, summary):not(:is(.ilb-topo, .ilb-menu, [class*="aba"], [class*="card"], [class*="cartao"], button) *) { color: #1F5F8B; }
-body, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *)) { font-family: var(--ilb-sans) !important; }
-body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *))::before, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *))::after { font-family: var(--ilb-sans) !important; }
-body :is(code, pre, kbd, samp, input[type="number"], .ilb-num, .ilb-aba-selo, .ilb-rodape-selo, .badge, .oa-sigla, .selo, .ilb-selo-ap, .capa-selo, .contador, .contador *, .ip-mono) { font-family: var(--ilb-mono) !important; }
-
-body :is(p, li, dd, blockquote):not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *):not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label)) {
-  font-size: 1.0625rem; line-height: 1.6; }
-body p:not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { max-width: 72ch; }
-body .ilb-corrido { font-size: 1.0625rem !important; line-height: 1.6 !important; }
-svg[width$="mm"] { max-width: 100%; height: auto; }
-body :is(h1, h2, h3):not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { letter-spacing: normal; line-height: 1.25; }
-body h2:not(:is(header, footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { font-weight: 700; }
-
-body :is(h1, h2):not(:is(footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label, [class*="capa"]) *) { text-transform: none; }
-body h1:not(:is(footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { font-size: 1.75rem; font-weight: 700; }
-body h2:not(:is(footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { font-size: 1.35rem; }
-body h3:not(:is(footer, nav, aside, table, figcaption, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="oa-"], .fase, .selos, .badge, button, label) *) { font-size: 1.15rem; font-weight: 700; }
-/* cabecalho de tabela em verde #3E8E5A sobre fundo escuro fica em 3,9-4,4:1: verde mais claro */
-:root:not([data-tema="claro"]) body th { color: #6FBF8A; }
-}
-</style><script>
-(function () {
-  var RE = /^[\s(±+\-−–]*\d[\d\s.,]*(\s*[±]\s*[\d.,]+)?\s*[)]?\s*([a-zA-Zµμ°%²³·\/]{1,8}\)?)?\s*$/;
-  var NAO = 'header, footer, nav, aside, figcaption, small, svg, .ilb-topo, .ilb-menu, .ilb-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="legenda"], [class*="header"], [class*="piazzi"], [class*="selo"], .badge, button, label';
-  function marcar() {
-    var cs = document.querySelectorAll('td, th'), i, e, n, t;
-    for (i = 0; i < cs.length; i++) {
-      t = cs[i].textContent;
-      if (t && t.length < 40 && RE.test(t)) cs[i].classList.add('ilb-num');
-    }
-    if (!true) return;
-    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    var todos = document.body.querySelectorAll('div, span, p, li, dd, blockquote');
-    for (i = 0; i < todos.length; i++) {
-      e = todos[i];
-      if (e.closest(NAO)) continue;
-      t = 0;
-      for (n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.textContent.trim().length;
-      if (t < 60) continue;
-      if (parseFloat(getComputedStyle(e).fontSize) / raiz < 1.06) e.classList.add('ilb-corrido');
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcar);
-  else marcar();
-})();
-</script><style id="pagina-principal-ilb" data-ilb-tema="fixo">
-@media screen {
-/* PAGINA PRINCIPAL: escala, fonte e tema claro comuns a FC1/FE1/ILB/LME (pagina_principal_padrao.py) */
-html body .wrap > h1 { font-size: 1.5rem !important; font-weight: 700; line-height: 1.25; }
-html body :is(h2.intro-t, h2.etapa-t, section.entregas > h2, .wrap > h2) { font-size: 1.25rem !important; font-weight: 700; line-height: 1.3; }
-html body .etapa-trab > h3 { font-size: 1.1rem !important; }
-html body :is(section > p, p.etapa-sub, p.ent-intro, .etapa-trab > p, .etapa-trab li, p.semana, .ilb-corrido) { font-size: 1rem !important; line-height: 1.6; }
-html body details.trilha > summary { font-size: 1.05rem !important; font-weight: 700; line-height: 1.35; }
-html body .trilha-prep > span:not(.tag) { font-size: 1.05rem !important; }
-html body .trilha-corpo .parada { font-size: 1rem !important; }
-html body .trilha-corpo .parada > span { font-size: .85rem !important; }
-html body .cartao-nome { font-size: 1rem !important; }
-html body .cartao .oa .num { font-size: 1rem !important; }
-html body .cartao-desc { font-size: .85rem !important; }
-html body .cartao-botoes a { font-size: .85rem !important; }
-html body .cartao-ic { font-size: .75rem !important; }
-html body li > a.oa { font-size: 1rem !important; }
-html body a.oa > span.tag { font-size: .85rem !important; }
-html body :is(.cartao .selo, summary .selo-nota) { font-size: .72rem !important; }
-html body .trilha-prep .tag { font-size: .8rem !important; }
-html body .wrap > .footer { font-size: .8rem !important; }
-html body :is(.cod-trilha, .cartao .selo, summary .selo-nota, .trilha-prep .tag) { font-family: var(--ilb-mono) !important; }
-html body .cod-trilha { font-weight: 700; letter-spacing: 0; }
-@media (max-width: 560px) { html body .cartao .selo { white-space: normal; overflow-wrap: anywhere; } }
-html[data-tema="claro"] body details.trilha > summary { color: #2B633F; }
-html[data-tema="claro"] body li.cartao { --cc: color-mix(in oklab, var(--c) 50%, black); border-left-color: var(--cc) !important; }
-html[data-tema="claro"] body li.cartao .cartao-ic { background: var(--cc) !important; color: #fff !important; }
-html[data-tema="claro"] body li.cartao .oa .num { color: var(--cc) !important; }
-html[data-tema="claro"] body li.cartao .cartao-botoes a:not(.nb-prof) { border-color: var(--cc) !important; }
-html[data-tema="claro"] body li.cartao .cartao-botoes a:not(.nb-prof):hover { background: var(--cc) !important; color: #fff !important; }
-
-html:not([data-tema="claro"]) body .ilb-acessos-num { color: #6FBF8A !important; }
-html:not([data-tema="claro"]) body .cartao .selo-nota { background: #2F6E45 !important; }
-}
-</style><script>(function () {
-  function marcar() {
-    document.querySelectorAll('details.trilha > summary, .trilha-prep > span:first-child').forEach(function (el) {
-      if (el.querySelector('.cod-trilha')) { return; }
-      var n = el.firstChild;
-      while (n && n.nodeType !== 3) { n = n.nextSibling; }
-      if (!n) { return; }
-      var m = n.nodeValue.match(/^(\s*)((?:FE-)?T[0-9][0-9A-Z])(?=\s)/);
-      if (!m) { return; }
-      var resto = n.splitText(m[1].length);
-      resto.splitText(m[2].length);
-      var s = document.createElement('span');
-      s.className = 'cod-trilha';
-      resto.parentNode.replaceChild(s, resto);
-      s.appendChild(resto);
-    });
-  }
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', marcar); } else { marcar(); }
-})();</script><!-- VISUAL:FIM -->
 </head>
 <body data-pagina="inicio">
 <!-- TOPO-ILB:INICIO -->
@@ -574,7 +574,7 @@ html[data-tema="claro"] .ilb-estilo a.est-btn-2 { background: #fff; color: #1F5F
 #ilbCronoMenu { right: auto; left: 0; }
 @media print { .ilb-topo, .ilb-estilo { display: none !important; } }
 </style>
-<div class="ilb-topo"><a class="tb" href="index.html" aria-label="Início" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><div class="ilb-caixa"><button class="tb" id="ilbAvaBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ilbAvaMenu" aria-label="Fique ligado" title="Fique ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></button><nav class="ilb-menu" id="ilbAvaMenu" hidden><span class="tit">Fique ligado</span><a href="presenca/">Lista de Presença<small>durante a aula · no Wi-Fi do IFMG</small></a><a href="retorno/">Ficha de Retorno<small>nota e comentário de cada objeto · pelo RA</small></a><a href="t0b/rc/#enviar">Envio do Relatório Completo (RC) da T0B<small>digitado no site · enviado pelo RA</small></a><a href="t0c/rc/#enviar">Envio do Relatório Completo (RC) da T0C<small>digitado no site · enviado pelo RA</small></a><a href="t0e/rc/#enviar">Envio do Relatório Completo (RC) da T0E<small>digitado no site · enviado pelo RA</small></a><a href="celular/">Site no celular<small>print, texto ou áudio · resposta pelo RA</small></a><a href="sugestoes/">Dúvidas e Sugestões<small>texto ou áudio · para a equipe</small></a><a href="correcao/">Correção dos Relatórios<small>professor · rubrica de 40 pontos</small></a></nav></div><div class="ilb-caixa"><button class="tb" id="ilbCronoBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ilbCronoMenu" aria-label="Cronometrar" title="Cronometrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5v3"/></svg></button><nav class="ilb-menu" id="ilbCronoMenu" hidden><span class="tit">Cronometrar uma sessão</span><a href="sessao/pre/">Sessão do Pré-Laboratório<small>até 30 min</small></a><a href="sessao/lab/">Sessão do Laboratório<small>até 100 min</small></a><a href="sessao/pos/">Sessão do Pós-Laboratório<small>até 30 min</small></a></nav></div><button class="tb" id="ilbLetraMenos" type="button" aria-label="Diminuir a letra" title="Diminuir a letra">A&minus;</button><button class="tb" id="ilbLetraMais" type="button" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button><button class="tb" id="ilbTemaBtn" type="button" aria-label="Mudar o tema"><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><a class="tb" href="instalar/" aria-label="Instalar" title="Instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7"/><path d="M9 11l3 3 3-3"/><path d="M10 18h4"/></svg></a><button class="tb" id="ilbEstiloBtn" type="button" aria-controls="ilbEstilo" aria-expanded="false" aria-label="Estilo de aprendizagem" title="Estilo de aprendizagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button></div>
+<div class="ilb-topo"><a class="tb" href="index.html" aria-label="Início" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><div class="ilb-caixa"><button class="tb" id="ilbAvaBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ilbAvaMenu" aria-label="Fique ligado" title="Fique ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></button><nav class="ilb-menu" id="ilbAvaMenu" hidden><span class="tit">Fique ligado</span><a href="avisos/">Avisos da equipe<small>novidades, prazos e notas</small></a><a href="presenca/">Lista de Presença<small>durante a aula · no Wi-Fi do IFMG</small></a><a href="retorno/">Ficha de Retorno<small>nota e comentário de cada objeto · pelo RA</small></a><a href="t0b/rc/#enviar">Envio do Relatório Completo (RC) da T0B<small>digitado no site · enviado pelo RA</small></a><a href="t0c/rc/#enviar">Envio do Relatório Completo (RC) da T0C<small>digitado no site · enviado pelo RA</small></a><a href="t0e/rc/#enviar">Envio do Relatório Completo (RC) da T0E<small>digitado no site · enviado pelo RA</small></a><a href="sugestoes/">Dúvidas e Sugestões<small>texto ou áudio · para a equipe</small></a><a href="celular/">Site no celular<small>print, texto ou áudio · resposta pelo RA</small></a><a href="correcao/">Correção dos Relatórios<small>professor · rubrica de 40 pontos</small></a></nav></div><div class="ilb-caixa"><button class="tb" id="ilbCronoBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ilbCronoMenu" aria-label="Cronometrar" title="Cronometrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5v3"/></svg></button><nav class="ilb-menu" id="ilbCronoMenu" hidden><span class="tit">Cronometrar uma sessão</span><a href="sessao/pre/">Sessão do Pré-Laboratório<small>até 30 min</small></a><a href="sessao/lab/">Sessão do Laboratório<small>até 100 min</small></a><a href="sessao/pos/">Sessão do Pós-Laboratório<small>até 30 min</small></a></nav></div><button class="tb" id="ilbLetraMenos" type="button" aria-label="Diminuir a letra" title="Diminuir a letra">A&minus;</button><button class="tb" id="ilbLetraMais" type="button" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button><button class="tb" id="ilbTemaBtn" type="button" aria-label="Mudar o tema"><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><a class="tb" href="instalar/" aria-label="Instalar" title="Instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7"/><path d="M9 11l3 3 3-3"/><path d="M10 18h4"/></svg></a><button class="tb" id="ilbEstiloBtn" type="button" aria-controls="ilbEstilo" aria-expanded="false" aria-label="Estilo de aprendizagem" title="Estilo de aprendizagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button></div>
 <aside class="ilb-estilo" id="ilbEstilo" hidden aria-label="Estilo de aprendizagem"><h3>Estilo de aprendizagem</h3><button class="fechar" id="ilbEstiloFechar" type="button" aria-label="Fechar">&times;</button>
   <p class="est-lead">Conhecer o seu estilo de aprendizagem é descobrir como você prefere receber, processar e organizar o
   que aprende — na bancada e fora dela. O Índice de Estilos de Aprendizagem de Felder e Soloman olha para quatro
@@ -640,7 +640,6 @@ html[data-tema="claro"] .ilb-estilo a.est-btn-2 { background: #fff; color: #1F5F
   <a class="aba-btn" href="projeto/">Projeto</a>
   <a class="aba-btn" href="ineditismo/">Ineditismo</a>
   <a class="aba-btn" href="agradecimentos/">Agradecimentos</a>
-  <a class="aba-btn sug" href="sugestoes/">Enviar uma sugestão</a>
 </aside>
 
 <button class="aba-toggle" id="abaMetodoT">Método</button>
@@ -755,67 +754,6 @@ html[data-tema="claro"] .ilb-estilo a.est-btn-2 { background: #fff; color: #1F5F
   <a class="aba-btn" href="https://music.youtube.com/search?q=Bach+Concerto+Italiano+BWV+971+cravo" target="_blank" rel="noopener">ILB-T0A · Bach — Concerto Italiano (BWV 971)</a>
 </aside>
 
-<!-- ETAPAS-ILB:INICIO -->
-<button class="aba-toggle" id="abaEtapa1T">Etapa 1</button>
-<aside class="aba-painel" id="abaEtapa1">
-  <h3>Etapa 1 &middot; Introdução ao Laboratório de Física</h3>
-  <p>As trilhas desta etapa, na ordem em que você vai fazê-las.</p>
-  <div class="etapa-tr"><a class="aba-btn" href="#t0a">T0A &middot; Primeiros Passos no Laboratório</a></div>
-  <div class="etapa-tr"><a class="aba-btn" href="#t0b">T0B &middot; Noções sobre Estimativas e Medidas</a></div>
-  <div class="etapa-tr"><a class="aba-btn" href="#t0c">T0C &middot; O Sistema Internacional de Unidades de Medida</a></div>
-  <div class="etapa-tr"><a class="aba-btn" href="#t0d">T0D &middot; A Matemática das Medidas</a></div>
-  <div class="etapa-tr"><a class="aba-btn" href="#t0e">T0E &middot; O Número π (pi)</a></div>
-</aside>
-
-<button class="aba-toggle" id="abaEtapa2T">Etapa 2</button>
-<aside class="aba-painel" id="abaEtapa2">
-  <h3>Etapa 2 &middot; Estática</h3>
-  <p>As trilhas desta etapa, na ordem em que você vai fazê-las.</p>
-  <div class="etapa-tr"><span class="prep">T01 &middot; Forças: Peso, Elástica, Tração e Empuxo, Compressão (Normal, Atrito) e Aerodinâmica (Sustentação, Arrasto)<em>em preparação</em></span></div>
-  <div class="etapa-tr"><a class="aba-btn" href="#t02">T02 &middot; Resultante das Forças no Equilíbrio Estático de Ponto Material</a></div>
-  <div class="etapa-tr"><span class="prep">T03 &middot; Máquinas Simples: Plano Inclinado e Polias<em>em preparação</em></span></div>
-  <div class="etapa-tr"><span class="prep">T04 &middot; Centro de Massa, Torque, Resultante de Forças e Torques no Equilíbrio de Corpo Extenso<em>em preparação</em></span></div>
-</aside>
-
-<button class="aba-toggle" id="abaEtapa3T">Etapa 3</button>
-<aside class="aba-painel" id="abaEtapa3">
-  <h3>Etapa 3 &middot; Cinemática e Dinâmica</h3>
-  <p>As trilhas desta etapa, na ordem em que você vai fazê-las.</p>
-  <div class="etapa-tr"><span class="prep">T05 &middot; Forças e Aceleração: Esfera e Bolha em MRU no Óleo, Carrinho na Rampa e Queda Livre<em>em preparação</em></span></div>
-  <div class="etapa-tr"><span class="prep">T06 &middot; Forças e Aceleração no Movimento Circular Uniforme<em>em preparação</em></span></div>
-  <div class="etapa-tr"><span class="prep">T07 &middot; Formas, Fontes e Transformações da Energia, Potência e Rendimento na Mecânica<em>em preparação</em></span></div>
-  <div class="etapa-tr"><span class="prep">T08 &middot; Projeto Integrador — Gráficos de Apoio para Aulas e Reuniões<em>em preparação</em></span></div>
-</aside>
-
-<script>
-(function () {
-  'use strict';
-  var ids = ["abaEtapa1", "abaEtapa2", "abaEtapa3"];
-  ids.forEach(function (id) {
-    var meu = document.getElementById(id), minha = document.getElementById(id + 'T');
-    if (!meu || !minha) { return; }
-    minha.addEventListener('click', function (e) {
-      e.stopPropagation();
-      [].slice.call(document.querySelectorAll('.aba-painel')).forEach(function (p) {
-        if (p !== meu) { p.classList.remove('open'); }
-      });
-      meu.classList.toggle('open');
-    });
-    [].slice.call(document.querySelectorAll('.aba-toggle')).forEach(function (t) {
-      if (t !== minha) { t.addEventListener('click', function () { meu.classList.remove('open'); }); }
-    });
-  });
-  /* link de trilha: fecha o painel e abre a sanfona da trilha no centro */
-  [].slice.call(document.querySelectorAll('.etapa-tr a[href^="#"]')).forEach(function (a) {
-    a.addEventListener('click', function () {
-      var d = document.getElementById(a.getAttribute('href').slice(1));
-      if (d && d.tagName === 'DETAILS') { d.open = true; }
-    });
-  });
-})();
-</script>
-
-<!-- ETAPAS-ILB:FIM -->
 <button class="aba-toggle" id="abaDocumentosT">Documentos</button>
 <aside class="aba-painel" id="abaDocumentos">
   <h3>Documentos</h3>
@@ -830,28 +768,6 @@ html[data-tema="claro"] .ilb-estilo a.est-btn-2 { background: #fff; color: #1F5F
   <a class="aba-btn" href="documentos/calendario/">Calendário 2026.2 · os 16 encontros</a>
   <a class="aba-btn" href="documentos/musica/">Matriz de Música · uma playlist por Etapa</a>
   <p class="aba-nota">A proposta de nova ementa está em análise pela Coordenação do Curso; até a aprovação, vale a ementa em vigor.</p>
-<!-- REFS-DOCUMENTOS-ILB (abas_oa_ilb.py) -->
-  <div class="aba-sec" id="referenciasIlb">Referências</div>
-  <p>Referências são as obras em que este site se apoia. A Básica e a Complementar trazem a física do laboratório. A Pedagógica Científica traz o método de estudo. Os documentos e as normas trazem as regras do curso. Elas valem para conferir uma ideia, ir mais fundo ou citar no seu relatório.</p>
-  <div class="aba-sec">Bibliografia Básica</div>
-  <p class="ref-i-ilb">CAMPOS, A. A.; ALVES, E. S.; SPEZIALI, N. L. <em>Física experimental básica na universidade</em>. 2. ed. Belo Horizonte: Editora UFMG, 2008.</p>
-  <p class="ref-i-ilb">PIACENTINI, J. J. et al. <em>Introdução ao laboratório de física</em>. 2. ed. Florianópolis: Editora da UFSC, 2018.</p>
-  <p class="ref-i-ilb">SANTORO, A. et al. <em>Estimativas e erros em experimentos de física</em>. 2. ed. Rio de Janeiro: EdUERJ, 2013.</p>
-  <div class="aba-sec">Bibliografia Complementar</div>
-  <p class="ref-i-ilb">HEWITT, P. G. <em>Física conceitual</em>. 12. ed. Porto Alegre: Bookman, 2015.</p>
-  <p class="ref-i-ilb">FEYNMAN, R. P.; LEIGHTON, R. B.; SANDS, M. L. <em>Feynman: lições de física</em>. Porto Alegre: Bookman, 2008. v. 1, 2 e 3.</p>
-  <p class="ref-i-ilb">HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de física</em>: mecânica. 10. ed. Rio de Janeiro: LTC, 2016. v. 1.</p>
-  <div class="aba-sec">Bibliografia Pedagógica Científica</div>
-  <p class="ref-i-ilb">BLOOM, Benjamin S. (org.). <em>O desenvolvimento de talentos na juventude</em>. Porto Alegre: Globo, 1988.</p>
-  <p class="ref-i-ilb">HEWITT, Paul G. <em>Física conceitual</em>. 12. ed. Porto Alegre: Bookman, 2015.</p>
-  <p class="ref-i-ilb">NICOLELIS, Miguel. <em>O verdadeiro criador de tudo</em>: como o cérebro humano esculpiu o universo que conhecemos. São Paulo: Planeta, 2020.</p>
-  <p class="ref-i-ilb">PIAZZI, Pierluigi. <em>Aprendendo inteligência</em>: manual de instruções do cérebro para estudantes em geral. São Paulo: Aleph, 2008.</p>
-  <div class="aba-sec">Documentos e normas</div>
-  <p class="ref-i-ilb">INSTITUTO FEDERAL DE MINAS GERAIS. Campus Ouro Preto. <em>Legislação e normas de ensino</em>. Ouro Preto: IFMG, [202-?]. Disponível em: https://ouropreto.ifmg.edu.br/ouropreto/ensino/legislacao-e-normas-de-ensino. Acesso em: 16 set. 2026.</p>
-  <p class="ref-i-ilb">INSTITUTO FEDERAL DE MINAS GERAIS. Campus Ouro Preto. <em>Calendário acadêmico 2026</em>. Ouro Preto: IFMG, 2026. Disponível em: https://ouropreto.ifmg.edu.br/ouropreto/ensino/calendario-escolar/2026/. Acesso em: 16 set. 2026.</p>
-  <p class="ref-i-ilb">INSTITUTO FEDERAL DE MINAS GERAIS. Campus Ouro Preto. <em>Curso de Licenciatura em Física</em>. Ouro Preto: IFMG, [202-?]. Disponível em: https://ouropreto.ifmg.edu.br/ouropreto/cursos/graduacao/licenciatura-em-fisica. Acesso em: 16 set. 2026.</p>
-  <p class="ref-i-ilb">INSTITUTO FEDERAL DE MINAS GERAIS. Campus Ouro Preto. <em>Projeto Pedagógico do Curso de Licenciatura em Física</em>. Ouro Preto: IFMG, 2026. Disponível em: https://ouropreto.ifmg.edu.br/ouropreto/cursos/graduacao/licenciatura-em-fisica. Acesso em: 16 set. 2026.</p>
-<!-- /REFS-DOCUMENTOS-ILB -->
 </aside>
 
 <button class="aba-toggle" id="abaCreditosT">Créditos</button>
@@ -1370,16 +1286,6 @@ html[data-tema="claro"] .ilb-estilo a.est-btn-2 { background: #fff; color: #1F5F
   <!-- TRILHAS:FIM -->
 
   
-
-  <h2>Lista de presen&ccedil;a</h2>
-  <ul>
-    <li><a class="oa extra" href="presenca/"><img class="oa-icone" src="_icones/app-presenca-192.png" alt="" width="30" height="30">Registrar presen&ccedil;a<span class="tag">durante a aula de laborat&oacute;rio &middot; no Wi-Fi do IFMG &middot; RA e nome</span></a></li>
-  </ul>
-
-  <h2>Sugest&otilde;es de aprimoramento</h2>
-  <ul>
-    <li><a class="oa extra" href="sugestoes/">Envie a sua sugest&atilde;o &mdash; por texto ou &aacute;udio<span class="tag">formul&aacute;rio &middot; estudantes e equipe &middot; Pedagogia e Napnee</span></a></li>
-  </ul>
 
   <div class="footer">
     <div class="footer-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener" title="IFMG — Campus Ouro Preto (abre em nova aba)"><svg class="ilb-ic" xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg class="ilb-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="inst-nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="inst-nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="inst-nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="inst-nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#inst-nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#inst-nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#inst-nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#inst-nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#inst-nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#inst-nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#inst-nidec-nucleo)"/> </svg></div><div class="ilb-agr-marca"><a href="https://nidecop-jafb.github.io/ilb-oa/agradecimentos/" title="Agradecimentos &middot; F&iacute;sica e Poesia"><svg class="ilb-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Agradecimentos — Física e Poesia"> <g fill="none" stroke="#7FB2D6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"> <path d="M 60 44 C 46 36 28 36 12 40 L 12 104 C 28 100 46 100 60 108 C 74 100 92 100 108 104 L 108 40 C 92 36 74 36 60 44 Z"/> <line x1="60" y1="44" x2="60" y2="108"/> </g> <g stroke="#7FB2D6" stroke-width="2" stroke-linecap="round" opacity=".7"> <line x1="22" y1="58" x2="50" y2="56"/><line x1="22" y1="70" x2="50" y2="68"/><line x1="22" y1="82" x2="44" y2="81"/> </g> <path d="M 68 70 C 72 62 76 62 80 70 S 88 78 92 70 S 98 62 100 66" fill="none" stroke="#3E8E5A" stroke-width="2.5" stroke-linecap="round"/> <path d="M 104 8 C 86 12 72 24 66 44 C 80 40 94 28 104 8 Z" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linejoin="round"/> <line x1="100" y1="13" x2="62" y2="56" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/> </svg></a></div>
